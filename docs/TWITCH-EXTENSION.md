@@ -57,7 +57,7 @@ La configuración del broadcaster (duración, transición, modo, categorías) s�
 ## Pasos pendientes para cerrar la fase 7
 
 1. Crear la extensión en la consola de desarrollador de Twitch (tipo Panel) y anotar el Client ID.
-2. Configurar las rutas de Viewer (`viewer/index.html`) y Configuration (`config/index.html`).
+2. Configurar las rutas: Panel Viewer Path `viewer.html` y Config Path `config.html` (sin "/" al principio).
 3. Subir `dist/` y probar en Hosted Test.
 4. Confirmar que `Twitch.ext.configuration.set` acepta el formato de versión que usa `config.js`.
 5. Medir rendimiento y ausencia de errores en consola dentro del panel real.

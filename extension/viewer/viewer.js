@@ -1,7 +1,7 @@
 /* Panel Viewer: lee el catálogo y la colección publicados, aplica la configuración del broadcaster
    si Twitch la envía, y ejecuta el carrusel. */
 (function () {
-  const BASE = '../../'; // el build (scripts/build-extension.mjs) lo convierte en '../'
+  const BASE = '../../'; // el build (scripts/build-extension.mjs) lo convierte en '' (viewer.html en la raíz)
   const stage = document.getElementById('stage');
   const status = document.getElementById('status');
   let carousel = null;

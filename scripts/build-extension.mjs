@@ -1,5 +1,6 @@
-// Empaqueta la Panel Extension en dist/ con la estructura que espera Twitch:
-// dist/viewer/index.html, dist/config/index.html y los recursos compartidos en la raíz del paquete.
+// Empaqueta la Panel Extension en dist/ con una estructura plana:
+// dist/viewer.html y dist/config.html en la raíz, junto a css/, js/, data/ y assets/.
+// En la consola de Twitch: Panel Viewer Path = viewer.html, Config Path = config.html.
 // Uso: node scripts/build-extension.mjs
 import { cp, rm, readFile, writeFile, readdir, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
@@ -14,15 +15,15 @@ for (const dir of ['css', 'js', 'data', 'assets']) {
   await cp(join(root, dir), join(dist, dir), { recursive: true });
 }
 
+// Cada vista se copia a la raíz del paquete: su index.html pasa a <vista>.html y sus
+// scripts quedan junto a él. Las rutas "../../" (vistas a dos niveles en el repo) pasan a "".
 for (const view of ['viewer', 'config']) {
   const from = join(root, 'extension', view);
-  const to = join(dist, view);
-  await cp(from, to, { recursive: true });
-  // Las vistas están un nivel por debajo de la raíz del paquete: "../../" pasa a "../"
-  for (const file of await readdir(to)) {
-    if (!/\.(html|js)$/.test(file)) continue;
-    const path = join(to, file);
-    await writeFile(path, (await readFile(path, 'utf8')).replaceAll('../../', '../'));
+  for (const file of await readdir(from)) {
+    if (!/\.(html|js|css)$/.test(file)) continue;
+    const name = file === 'index.html' ? `${view}.html` : file;
+    const text = (await readFile(join(from, file), 'utf8')).replaceAll('../../', '');
+    await writeFile(join(dist, name), text);
   }
 }
 

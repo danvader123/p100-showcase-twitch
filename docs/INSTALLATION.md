@@ -30,8 +30,8 @@ npm run package:extension
 
 `build:extension` genera `dist/` con:
 
-- `dist/viewer/index.html`: vista del espectador.
-- `dist/config/index.html`: vista de configuración del broadcaster.
+- `dist/viewer.html`: vista del espectador (Panel Viewer Path en Twitch: `viewer.html`).
+- `dist/config.html`: vista de configuración (Config Path en Twitch: `config.html`).
 - `dist/css`, `dist/js`, `dist/data`, `dist/assets`: recursos compartidos.
 
 Sube el contenido de `dist/` a la consola de desarrollador de Twitch. Ver [TWITCH-EXTENSION.md](TWITCH-EXTENSION.md).

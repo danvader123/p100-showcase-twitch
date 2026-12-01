@@ -1,9 +1,9 @@
 // Empaqueta la extensión y la comprime en extension.zip, lista para subir a Twitch.
-// El zip contiene el CONTENIDO de dist/ (viewer/, config/, css/, js/, data/, assets/ en la raíz).
+// El zip contiene el CONTENIDO de dist/: viewer.html y config.html en la raíz, con css/, js/, data/ y assets/.
 //
 // El zip se escribe con Node (sin PowerShell ni `zip`) para garantizar rutas con "/".
 // Compress-Archive de Windows PowerShell 5.1 guarda las rutas con "\" y Twitch no
-// encuentra entonces viewer/index.html.
+// encuentra entonces la vista del panel.
 //
 // Uso: npm run package:extension
 import { execFileSync } from 'node:child_process';
@@ -105,7 +105,7 @@ execFileSync(process.execPath, [join(root, 'scripts/build-extension.mjs')], { st
 
 const files = await listFiles(dist);
 const names = files.map(f => relative(dist, f).split(sep).join('/'));
-for (const required of ['viewer/index.html', 'config/index.html']) {
+for (const required of ['viewer.html', 'config.html']) {
   if (!names.includes(required)) {
     console.error(`ERROR: falta ${required} en dist/. No se ha creado el zip.`);
     process.exit(1);
@@ -116,5 +116,5 @@ await writeZip(files, dist, zipPath);
 const { size } = await stat(zipPath);
 console.log(`Listo: extension.zip (${(size / 1024 / 1024).toFixed(1)} MB, ${files.length} archivos).`);
 console.log('En la consola de Twitch usa exactamente estas rutas (sin "/" al principio):');
-console.log('  Panel Viewer Path: viewer/index.html');
-console.log('  Config Path:       config/index.html');
+console.log('  Panel Viewer Path: viewer.html');
+console.log('  Config Path:       config.html');

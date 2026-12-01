@@ -8,7 +8,8 @@ Coloca aquí los recursos. Los nombres de archivo deben coincidir con el `id` de
 | `characters/killers/<id>.png` | Retrato de asesino, PNG con fondo transparente | **Pendiente** |
 | `prestige/prestige-100/p100-emblem.png` | Emblema oficial de Prestigio 100 | **Pendiente** |
 | `prestige/entity-elements/frame-arms.png` | Marco de brazos orgánicos. Arte del responsable del proyecto. Se le quitó el fondo blanco y se borró el disco central del medallón, que queda libre para el emblema | **Incluido** |
-| `backgrounds/`, `interface/` | Reservado | Vacío |
+| `backgrounds/background.webp` | Fondo de la vitrina (aportado por el responsable del proyecto), optimizado a 661 × 992 | **Incluido** |
+| `interface/` | Reservado | Vacío |
 
 ## Reglas
 

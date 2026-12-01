@@ -239,3 +239,5 @@ body.admin .emblem.is-missing::after {
 @media (min-width: 900px) and (max-width: 1399px) {
   .admin-grid { grid-template-columns: minmax(300px, 1fr) minmax(540px, 1.6fr); }
 }
+
+.character-list .load-error { padding: 14px; color: #ff9aab; line-height: 1.5; font-size: 14px; }

@@ -319,7 +319,17 @@
     try {
       catalog = await DBDStorage.fetchJSON('data/characters.json');
     } catch (err) {
-      log(`No se pudo cargar el catálogo: ${err.message}`, 'error');
+      const isFile = location.protocol === 'file:';
+      const msg = isFile
+        ? 'El administrador se ha abierto como archivo (file://) y el navegador bloquea la carga de los datos. Ábrelo con un servidor: ejecuta "npm run serve" en la carpeta del proyecto y entra en http://localhost:8080/admin.html, o usa GitHub Pages.'
+        : `No se pudo cargar el catálogo (data/characters.json): ${err.message}`;
+      log(msg, 'error');
+      const ul = $('character-list');
+      ul.textContent = '';
+      const li = document.createElement('li');
+      li.className = 'load-error';
+      li.textContent = msg;
+      ul.appendChild(li);
       return;
     }
 

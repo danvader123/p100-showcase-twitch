@@ -2,8 +2,8 @@
 
 ## Requisitos
 
-- Node.js 18 o superior (solo para el script de empaquetado).
-- Python 3 (solo para el servidor local de pruebas).
+- Git.
+- Node.js 18 o superior (servidor local, empaquetado y scripts). No hace falta nada más.
 
 No hay bases de datos, cuentas ni servicios de pago.
 
@@ -22,7 +22,13 @@ Abre `http://localhost:8080/admin.html` para el administrador, y `http://localho
 npm run build:extension
 ```
 
-Genera `dist/` con:
+O directamente el zip listo para subir a Twitch:
+
+```bash
+npm run package:extension
+```
+
+`build:extension` genera `dist/` con:
 
 - `dist/viewer/index.html`: vista del espectador.
 - `dist/config/index.html`: vista de configuración del broadcaster.

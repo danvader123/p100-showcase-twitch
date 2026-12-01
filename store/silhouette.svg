@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <!-- Personaje original: figura encapuchada con capa, iluminada en rojo por detrás -->
+  <defs>
+    <linearGradient id="cloak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1830"/><stop offset="1" stop-color="#0d0810"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff3b5c" stop-opacity=".9"/><stop offset=".25" stop-color="#ff3b5c" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#b42bff" stop-opacity="0"/><stop offset="1" stop-color="#b42bff" stop-opacity=".9"/>
+    </linearGradient>
+    <radialGradient id="eye"><stop offset="0" stop-color="#fff2f5"/><stop offset=".4" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff3b5c" stop-opacity="0"/></radialGradient>
+  </defs>
+  <!-- Capa y hombros -->
+  <path d="M300 230 C180 240 120 330 95 470 C70 610 40 760 20 900 L580 900 C560 760 530 610 505 470 C480 330 420 240 300 230 Z" fill="url(#cloak)"/>
+  <!-- Capucha -->
+  <path d="M300 70 C210 72 160 150 160 250 C160 330 200 380 230 410 L370 410 C400 380 440 330 440 250 C440 150 390 72 300 70 Z" fill="#1c1022"/>
+  <!-- Hueco del rostro -->
+  <path d="M300 150 C245 152 220 205 222 265 C224 320 255 360 300 362 C345 360 376 320 378 265 C380 205 355 152 300 150 Z" fill="#050306"/>
+  <!-- Ojos -->
+  <circle cx="268" cy="262" r="16" fill="url(#eye)"/><circle cx="332" cy="262" r="16" fill="url(#eye)"/>
+  <!-- Pliegues -->
+  <path d="M300 410 L300 900 M220 430 C200 600 180 760 160 900 M380 430 C400 600 420 760 440 900" stroke="#3a2242" stroke-width="6" fill="none" opacity=".7"/>
+  <!-- Luz de contorno -->
+  <path d="M300 70 C210 72 160 150 160 250 C160 330 120 340 95 470 C70 610 40 760 20 900 L580 900 C560 760 530 610 505 470 C480 340 440 330 440 250 C440 150 390 72 300 70 Z" fill="none" stroke="url(#rim)" stroke-width="10"/>
+</svg>

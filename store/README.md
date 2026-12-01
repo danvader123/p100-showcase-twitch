@@ -10,3 +10,5 @@ Diseños originales del proyecto (no usan arte de Dead by Daylight).
 | `icon.svg`, `icon-24.png` | Icono pequeño (24 × 24), simplificado a la "P" |
 
 Comprueba en la consola de Twitch los tamaños exactos que pide cada campo.
+| `discovery-1024x512.png` | Imagen de descubrimiento (1024 × 512). Se genera desde `discovery.html` |
+| `screenshot-panel.png` | Captura simulada del panel (636 × 992, el doble de 318 × 496). Se genera desde `screenshot.html` con un personaje original (`silhouette.svg`) y la insignia original |

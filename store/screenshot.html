@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../css/global.css"><link rel="stylesheet" href="../css/prestige-effects.css">
+<link rel="stylesheet" href="../css/carousel.css"><link rel="stylesheet" href="../css/showcase.css">
+<style>html,body{width:318px;height:496px;background:#18181b}</style></head>
+<body class="panel-viewer low-power"><main id="stage" class="stage"></main>
+<script src="../js/configuration.js"></script><script src="../js/composition.js"></script>
+<script>
+  // Captura simulada: personaje original y la insignia original del proyecto
+  const card = DBDComposition.build({ id: 'ejemplo', name: 'Superviviente', displayName: 'Superviviente',
+    portrait: 'store/silhouette.svg', scale: 0.8, positionX: 0, positionY: 2 }, { base: '../' });
+  card.querySelector('.emblem img').src = '../assets/prestige/prestige-100/p100-emblem.svg';
+  // La insignia SVG no tiene márgenes transparentes: más pequeña y centrada
+  Object.assign(card.querySelector('.emblem').style, { width: '30%', bottom: '-3%', transform: 'translateX(-50%)' });
+  // Personaje completo dentro del marco (sin recortar por object-fit: cover)
+  card.querySelector('.portrait img').style.objectFit = 'contain';
+  document.getElementById('stage').appendChild(card);
+</script></body></html>

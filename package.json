@@ -1,0 +1,13 @@
+{
+  "name": "dbd-prestige-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Carrusel de personajes Prestigio 100 de Dead by Daylight para una Twitch Panel Extension",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "build:extension": "node scripts/build-extension.mjs",
+    "portraits": "node scripts/import-portraits.mjs",
+    "portraits:check": "node scripts/import-portraits.mjs --check"
+  },
+  "license": "UNLICENSED"
+}

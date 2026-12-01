@@ -1,0 +1,189 @@
+/* Administrador web: prioriza la facilidad de uso con estética de Dead by Daylight (oscuro, rojo/magenta/violeta). */
+body.admin {
+  min-height: 100vh;
+  padding-bottom: 48px;
+  background: radial-gradient(circle at 20% 0%, #2a0f2e, #0c0710 60%);
+}
+
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 { margin: 0; font-size: 20px; letter-spacing: 0.04em; color: var(--magenta); }
+h2 { margin: 0 0 12px; font-size: 16px; color: #e9d9f5; }
+
+.dirty { color: var(--gold); font-size: 13px; }
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: #1d1528;
+}
+.stat span { font-size: 28px; font-weight: 700; color: var(--magenta); }
+.stat small { color: var(--muted); text-align: center; }
+
+.toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+.toolbar input { flex: 1; }
+
+input, select, fieldset {
+  background: #0f0a16;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+fieldset { display: flex; flex-direction: column; gap: 6px; }
+
+.character-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 460px;
+  overflow: auto;
+}
+.char-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.char-row.is-selected { background: rgba(255, 43, 214, 0.08); }
+.name-btn {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+}
+.badge {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #2b1f3a;
+}
+.badge.survivor { color: #7fd1ff; }
+.badge.killer { color: #ff7a9c; }
+
+.btn, .icon-btn {
+  background: #23182f;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.icon-btn { padding: 2px 8px; border-radius: 6px; }
+.btn:hover, .icon-btn:hover { border-color: var(--magenta); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--red), var(--violet));
+  border-color: transparent;
+  color: #fff;
+}
+.btn.danger { border-color: #6b1a2a; color: #ff9aab; }
+
+.header-actions, .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.file-btn { position: relative; display: inline-block; }
+
+.controls { display: flex; flex-direction: column; gap: 10px; }
+.controls label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+.controls label.inline { flex-direction: row; align-items: center; }
+.controls input[type="range"] { width: 100%; accent-color: var(--magenta); padding: 0; }
+.controls output { color: var(--magenta); font-weight: 600; }
+
+.editor-body { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: start; }
+.editor-preview {
+  width: 240px;
+  height: 375px;
+  border-radius: 10px;
+  background: #0b0711;
+  overflow: hidden;
+  position: relative;
+}
+.editor-name { font-weight: 600; margin: 0 0 8px; }
+
+.panel-frame {
+  width: 318px;
+  height: 496px;
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px dashed #5c3d74;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  background: repeating-conic-gradient(#120d18 0 25%, #0b0711 0 50%) 0 0 / 24px 24px;
+}
+.panel-frame .carousel { width: 100%; height: 100%; }
+
+/* Marcadores visibles solo en el administrador para recursos pendientes */
+body.admin .portrait.is-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+body.admin .portrait.is-missing::after {
+  content: 'Sin retrato: añadir en assets/characters/';
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  padding: 12px;
+}
+body.admin .emblem.is-missing::after {
+  content: 'P100 pendiente de recurso oficial';
+  display: block;
+  border: 1px dashed var(--gold);
+  border-radius: 50%;
+  color: var(--gold);
+  font-size: 11px;
+  text-align: center;
+  padding: 18px 6px;
+}
+
+.muted { color: var(--muted); }
+
+.log {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 24px;
+  background: #0b0711;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.log[data-kind="error"] { color: #ff8a9e; }
+.log[data-kind="ok"] { color: #9be7b0; }
+
+@media (max-width: 700px) {
+  .editor-body { grid-template-columns: 1fr; }
+  .dashboard { grid-template-columns: repeat(2, 1fr); }
+}

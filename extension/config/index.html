@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DBD Prestige Showcase · Configuración</title>
+  <link rel="stylesheet" href="../../css/global.css">
+  <link rel="stylesheet" href="../../css/admin.css">
+  <style>body.admin{padding:16px}</style>
+</head>
+<body class="admin">
+  <h1 style="font-size:18px">Configuración del panel</h1>
+  <form id="cfg-form" class="panel controls" style="max-width:420px">
+    <label>Segundos por diapositiva
+      <input type="number" id="dur" min="2" max="60" step="1" value="4"></label>
+    <label>Transición
+      <select id="transition">
+        <option value="fade">Fade</option>
+        <option value="slide">Slide</option>
+        <option value="zoom">Zoom</option>
+      </select></label>
+    <label>Duración de la transición (ms)
+      <input type="number" id="transition-ms" min="0" max="3000" step="50" value="500"></label>
+    <label>Modo
+      <select id="mode">
+        <option value="combined">Combinado</option>
+        <option value="separated">Separado</option>
+      </select></label>
+    <fieldset>
+      <legend>Categorías</legend>
+      <label class="inline"><input type="checkbox" id="cat-survivor" checked> Supervivientes</label>
+      <label class="inline"><input type="checkbox" id="cat-killer" checked> Asesinos</label>
+    </fieldset>
+    <label class="inline"><input type="checkbox" id="autoplay" checked> Carrusel automático</label>
+    <button type="submit" id="save" class="btn primary">Guardar</button>
+    <p id="msg" class="muted" role="status"></p>
+  </form>
+
+  <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
+  <script src="../../js/configuration.js"></script>
+  <script src="config.js"></script>
+</body>
+</html>

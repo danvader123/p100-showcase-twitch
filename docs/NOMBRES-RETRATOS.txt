@@ -1,0 +1,113 @@
+NOMBRES DE ARCHIVO DE LOS RETRATOS
+
+Cada retrato debe ser un PNG con fondo transparente y llamarse exactamente como se indica.
+Si usas el script de importación (npm run portraits), también vale el nombre del personaje
+con espacios o tildes, por ejemplo "Dwight Fairfield.png"; el script lo renombra.
+
+SUPERVIVIENTES (55) — carpeta: assets/characters/survivors/
+------------------------------------------------------------
+ 1. dwight-fairfield.png                    Dwight Fairfield
+ 2. meg-thomas.png                          Meg Thomas
+ 3. claudette-morel.png                     Claudette Morel
+ 4. jake-park.png                           Jake Park
+ 5. nea-karlsson.png                        Nea Karlsson
+ 6. laurie-strode.png                       Laurie Strode
+ 7. ace-visconti.png                        Ace Visconti
+ 8. bill-overbeck.png                       Bill Overbeck
+ 9. feng-min.png                            Feng Min
+10. david-king.png                          David King
+11. quentin-smith.png                       Quentin Smith
+12. david-tapp.png                          David Tapp
+13. kate-denson.png                         Kate Denson
+14. adam-francis.png                        Adam Francis
+15. jeff-johansen.png                       Jeff Johansen
+16. jane-romero.png                         Jane Romero
+17. ash-williams.png                        Ash Williams
+18. nancy-wheeler.png                       Nancy Wheeler
+19. steve-harrington.png                    Steve Harrington
+20. yui-kimura.png                          Yui Kimura
+21. zarina-kassir.png                       Zarina Kassir
+22. cheryl-mason.png                        Cheryl Mason
+23. felix-richter.png                       Felix Richter
+24. elodie-rakoto.png                       Élodie Rakoto
+25. yun-jin-lee.png                         Yun-Jin Lee
+26. jill-valentine.png                      Jill Valentine
+27. leon-s-kennedy.png                      Leon S. Kennedy
+28. mikaela-reid.png                        Mikaela Reid
+29. jonah-vasquez.png                       Jonah Vasquez
+30. yoichi-asakawa.png                      Yoichi Asakawa
+31. haddie-kaur.png                         Haddie Kaur
+32. ada-wong.png                            Ada Wong
+33. rebecca-chambers.png                    Rebecca Chambers
+34. vittorio-toscano.png                    Vittorio Toscano
+35. thalita-lyra.png                        Thalita Lyra
+36. renato-lyra.png                         Renato Lyra
+37. gabriel-soma.png                        Gabriel Soma
+38. nicolas-cage.png                        Nicolas Cage
+39. ellen-ripley.png                        Ellen Ripley
+40. alan-wake.png                           Alan Wake
+41. sable-ward.png                          Sable Ward
+42. aestri-yazar.png                        Aestri Yazar
+43. lara-croft.png                          Lara Croft
+44. trevor-belmont.png                      Trevor Belmont
+45. taurie-cain.png                         Taurie Cain
+46. orela-rose.png                          Orela Rose
+47. rick-grimes.png                         Rick Grimes
+48. michonne-grimes.png                     Michonne Grimes
+49. vee-boonyasak.png                       Vee Boonyasak
+50. dustin-henderson.png                    Dustin Henderson
+51. once.png                                Once
+52. kwon-tae-young.png                      Kwon Tae-young
+53. shane-wiigwaas.png                      Shane Wiigwaas
+54. aurora-stardotter.png                   Aurora Stardotter
+55. sienna-shaw.png                         Sienna Shaw
+
+ASESINOS (45) — carpeta: assets/characters/killers/
+------------------------------------------------------------
+ 1. el-trampero.png                         El Trampero
+ 2. el-espectro.png                         El Espectro
+ 3. el-pueblerino.png                       El Pueblerino
+ 4. la-enfermera.png                        La Enfermera
+ 5. la-forma.png                            La Forma
+ 6. la-bruja.png                            La Bruja
+ 7. el-doctor.png                           El Doctor
+ 8. la-cazadora.png                         La Cazadora
+ 9. el-canibal.png                          El Caníbal
+10. la-pesadilla.png                        La Pesadilla
+11. la-cerda.png                            La Cerda
+12. el-payaso.png                           El Payaso
+13. el-espiritu.png                         El Espíritu
+14. la-legion.png                           La Legión
+15. la-plaga.png                            La Plaga
+16. ghost-face.png                          Ghost Face
+17. el-demogorgon.png                       El Demogorgon
+18. el-oni.png                              El Oni
+19. el-arponero-de-la-muerte.png            El Arponero de la Muerte
+20. el-ejecutor.png                         El Ejecutor
+21. el-deterioro.png                        El Deterioro
+22. los-gemelos.png                         Los Gemelos
+23. el-embaucador.png                       El Embaucador
+24. la-nemesis.png                          La Némesis
+25. el-cenobita.png                         El Cenobita
+26. la-artista.png                          La Artista
+27. la-onryo.png                            La Onryō
+28. la-draga.png                            La Draga
+29. la-mente-maestra.png                    La Mente Maestra
+30. el-caballero.png                        El Caballero
+31. la-comerciante-de-calaveras.png         La Comerciante de Calaveras
+32. la-singularidad.png                     La Singularidad
+33. el-xenomorfo.png                        El Xenomorfo
+34. el-chico-bueno.png                      El Chico Bueno
+35. lo-desconocido.png                      Lo Desconocido
+36. el-liche.png                            El Liche
+37. el-senor-oscuro.png                     El Señor Oscuro
+38. la-senora-de-los-sabuesos.png           La Señora de los Sabuesos
+39. el-ghoul.png                            El Ghoul
+40. el-animatronico.png                     El Animatrónico
+41. la-krasue.png                           La Krasue
+42. el-primero.png                          El Primero
+43. el-acuchillador.png                     El Acuchillador
+44. el-juicio.png                           El Juicio
+45. el-aterrador.png                        El Aterrador
+
+Emblema: assets/prestige/prestige-100/p100-emblem.png

@@ -1,0 +1,605 @@
+{
+  "_nota": "Catálogo con nombres proporcionados por el responsable del proyecto. Supervivientes: nombre tal cual. Asesinos: nombre en español tal cual (se muestra en mayúsculas). Verificar contra la fuente oficial antes de publicar. nameEs = nombre mostrado.",
+  "characters": [
+    {
+      "id": "dwight-fairfield",
+      "name": "Dwight Fairfield",
+      "nameEs": "Dwight Fairfield",
+      "category": "survivor"
+    },
+    {
+      "id": "meg-thomas",
+      "name": "Meg Thomas",
+      "nameEs": "Meg Thomas",
+      "category": "survivor"
+    },
+    {
+      "id": "claudette-morel",
+      "name": "Claudette Morel",
+      "nameEs": "Claudette Morel",
+      "category": "survivor"
+    },
+    {
+      "id": "jake-park",
+      "name": "Jake Park",
+      "nameEs": "Jake Park",
+      "category": "survivor"
+    },
+    {
+      "id": "nea-karlsson",
+      "name": "Nea Karlsson",
+      "nameEs": "Nea Karlsson",
+      "category": "survivor"
+    },
+    {
+      "id": "laurie-strode",
+      "name": "Laurie Strode",
+      "nameEs": "Laurie Strode",
+      "category": "survivor"
+    },
+    {
+      "id": "ace-visconti",
+      "name": "Ace Visconti",
+      "nameEs": "Ace Visconti",
+      "category": "survivor"
+    },
+    {
+      "id": "bill-overbeck",
+      "name": "Bill Overbeck",
+      "nameEs": "Bill Overbeck",
+      "category": "survivor"
+    },
+    {
+      "id": "feng-min",
+      "name": "Feng Min",
+      "nameEs": "Feng Min",
+      "category": "survivor"
+    },
+    {
+      "id": "david-king",
+      "name": "David King",
+      "nameEs": "David King",
+      "category": "survivor"
+    },
+    {
+      "id": "quentin-smith",
+      "name": "Quentin Smith",
+      "nameEs": "Quentin Smith",
+      "category": "survivor"
+    },
+    {
+      "id": "david-tapp",
+      "name": "David Tapp",
+      "nameEs": "David Tapp",
+      "category": "survivor"
+    },
+    {
+      "id": "kate-denson",
+      "name": "Kate Denson",
+      "nameEs": "Kate Denson",
+      "category": "survivor"
+    },
+    {
+      "id": "adam-francis",
+      "name": "Adam Francis",
+      "nameEs": "Adam Francis",
+      "category": "survivor"
+    },
+    {
+      "id": "jeff-johansen",
+      "name": "Jeff Johansen",
+      "nameEs": "Jeff Johansen",
+      "category": "survivor"
+    },
+    {
+      "id": "jane-romero",
+      "name": "Jane Romero",
+      "nameEs": "Jane Romero",
+      "category": "survivor"
+    },
+    {
+      "id": "ash-williams",
+      "name": "Ash Williams",
+      "nameEs": "Ash Williams",
+      "category": "survivor"
+    },
+    {
+      "id": "nancy-wheeler",
+      "name": "Nancy Wheeler",
+      "nameEs": "Nancy Wheeler",
+      "category": "survivor"
+    },
+    {
+      "id": "steve-harrington",
+      "name": "Steve Harrington",
+      "nameEs": "Steve Harrington",
+      "category": "survivor"
+    },
+    {
+      "id": "yui-kimura",
+      "name": "Yui Kimura",
+      "nameEs": "Yui Kimura",
+      "category": "survivor"
+    },
+    {
+      "id": "zarina-kassir",
+      "name": "Zarina Kassir",
+      "nameEs": "Zarina Kassir",
+      "category": "survivor"
+    },
+    {
+      "id": "cheryl-mason",
+      "name": "Cheryl Mason",
+      "nameEs": "Cheryl Mason",
+      "category": "survivor"
+    },
+    {
+      "id": "felix-richter",
+      "name": "Felix Richter",
+      "nameEs": "Felix Richter",
+      "category": "survivor"
+    },
+    {
+      "id": "elodie-rakoto",
+      "name": "Élodie Rakoto",
+      "nameEs": "Élodie Rakoto",
+      "category": "survivor"
+    },
+    {
+      "id": "yun-jin-lee",
+      "name": "Yun-Jin Lee",
+      "nameEs": "Yun-Jin Lee",
+      "category": "survivor"
+    },
+    {
+      "id": "jill-valentine",
+      "name": "Jill Valentine",
+      "nameEs": "Jill Valentine",
+      "category": "survivor"
+    },
+    {
+      "id": "leon-s-kennedy",
+      "name": "Leon S. Kennedy",
+      "nameEs": "Leon S. Kennedy",
+      "category": "survivor"
+    },
+    {
+      "id": "mikaela-reid",
+      "name": "Mikaela Reid",
+      "nameEs": "Mikaela Reid",
+      "category": "survivor"
+    },
+    {
+      "id": "jonah-vasquez",
+      "name": "Jonah Vasquez",
+      "nameEs": "Jonah Vasquez",
+      "category": "survivor"
+    },
+    {
+      "id": "yoichi-asakawa",
+      "name": "Yoichi Asakawa",
+      "nameEs": "Yoichi Asakawa",
+      "category": "survivor"
+    },
+    {
+      "id": "haddie-kaur",
+      "name": "Haddie Kaur",
+      "nameEs": "Haddie Kaur",
+      "category": "survivor"
+    },
+    {
+      "id": "ada-wong",
+      "name": "Ada Wong",
+      "nameEs": "Ada Wong",
+      "category": "survivor"
+    },
+    {
+      "id": "rebecca-chambers",
+      "name": "Rebecca Chambers",
+      "nameEs": "Rebecca Chambers",
+      "category": "survivor"
+    },
+    {
+      "id": "vittorio-toscano",
+      "name": "Vittorio Toscano",
+      "nameEs": "Vittorio Toscano",
+      "category": "survivor"
+    },
+    {
+      "id": "thalita-lyra",
+      "name": "Thalita Lyra",
+      "nameEs": "Thalita Lyra",
+      "category": "survivor"
+    },
+    {
+      "id": "renato-lyra",
+      "name": "Renato Lyra",
+      "nameEs": "Renato Lyra",
+      "category": "survivor"
+    },
+    {
+      "id": "gabriel-soma",
+      "name": "Gabriel Soma",
+      "nameEs": "Gabriel Soma",
+      "category": "survivor"
+    },
+    {
+      "id": "nicolas-cage",
+      "name": "Nicolas Cage",
+      "nameEs": "Nicolas Cage",
+      "category": "survivor"
+    },
+    {
+      "id": "ellen-ripley",
+      "name": "Ellen Ripley",
+      "nameEs": "Ellen Ripley",
+      "category": "survivor"
+    },
+    {
+      "id": "alan-wake",
+      "name": "Alan Wake",
+      "nameEs": "Alan Wake",
+      "category": "survivor"
+    },
+    {
+      "id": "sable-ward",
+      "name": "Sable Ward",
+      "nameEs": "Sable Ward",
+      "category": "survivor"
+    },
+    {
+      "id": "aestri-yazar",
+      "name": "Aestri Yazar",
+      "nameEs": "Aestri Yazar",
+      "category": "survivor"
+    },
+    {
+      "id": "lara-croft",
+      "name": "Lara Croft",
+      "nameEs": "Lara Croft",
+      "category": "survivor"
+    },
+    {
+      "id": "trevor-belmont",
+      "name": "Trevor Belmont",
+      "nameEs": "Trevor Belmont",
+      "category": "survivor"
+    },
+    {
+      "id": "taurie-cain",
+      "name": "Taurie Cain",
+      "nameEs": "Taurie Cain",
+      "category": "survivor"
+    },
+    {
+      "id": "orela-rose",
+      "name": "Orela Rose",
+      "nameEs": "Orela Rose",
+      "category": "survivor"
+    },
+    {
+      "id": "rick-grimes",
+      "name": "Rick Grimes",
+      "nameEs": "Rick Grimes",
+      "category": "survivor"
+    },
+    {
+      "id": "michonne-grimes",
+      "name": "Michonne Grimes",
+      "nameEs": "Michonne Grimes",
+      "category": "survivor"
+    },
+    {
+      "id": "vee-boonyasak",
+      "name": "Vee Boonyasak",
+      "nameEs": "Vee Boonyasak",
+      "category": "survivor"
+    },
+    {
+      "id": "dustin-henderson",
+      "name": "Dustin Henderson",
+      "nameEs": "Dustin Henderson",
+      "category": "survivor"
+    },
+    {
+      "id": "once",
+      "name": "Once",
+      "nameEs": "Once",
+      "category": "survivor"
+    },
+    {
+      "id": "kwon-tae-young",
+      "name": "Kwon Tae-young",
+      "nameEs": "Kwon Tae-young",
+      "category": "survivor"
+    },
+    {
+      "id": "shane-wiigwaas",
+      "name": "Shane Wiigwaas",
+      "nameEs": "Shane Wiigwaas",
+      "category": "survivor"
+    },
+    {
+      "id": "aurora-stardotter",
+      "name": "Aurora Stardotter",
+      "nameEs": "Aurora Stardotter",
+      "category": "survivor"
+    },
+    {
+      "id": "sienna-shaw",
+      "name": "Sienna Shaw",
+      "nameEs": "Sienna Shaw",
+      "category": "survivor"
+    },
+    {
+      "id": "el-trampero",
+      "name": "El Trampero",
+      "nameEs": "El Trampero",
+      "category": "killer"
+    },
+    {
+      "id": "el-espectro",
+      "name": "El Espectro",
+      "nameEs": "El Espectro",
+      "category": "killer"
+    },
+    {
+      "id": "el-pueblerino",
+      "name": "El Pueblerino",
+      "nameEs": "El Pueblerino",
+      "category": "killer"
+    },
+    {
+      "id": "la-enfermera",
+      "name": "La Enfermera",
+      "nameEs": "La Enfermera",
+      "category": "killer"
+    },
+    {
+      "id": "la-forma",
+      "name": "La Forma",
+      "nameEs": "La Forma",
+      "category": "killer"
+    },
+    {
+      "id": "la-bruja",
+      "name": "La Bruja",
+      "nameEs": "La Bruja",
+      "category": "killer"
+    },
+    {
+      "id": "el-doctor",
+      "name": "El Doctor",
+      "nameEs": "El Doctor",
+      "category": "killer"
+    },
+    {
+      "id": "la-cazadora",
+      "name": "La Cazadora",
+      "nameEs": "La Cazadora",
+      "category": "killer"
+    },
+    {
+      "id": "el-canibal",
+      "name": "El Caníbal",
+      "nameEs": "El Caníbal",
+      "category": "killer"
+    },
+    {
+      "id": "la-pesadilla",
+      "name": "La Pesadilla",
+      "nameEs": "La Pesadilla",
+      "category": "killer"
+    },
+    {
+      "id": "la-cerda",
+      "name": "La Cerda",
+      "nameEs": "La Cerda",
+      "category": "killer"
+    },
+    {
+      "id": "el-payaso",
+      "name": "El Payaso",
+      "nameEs": "El Payaso",
+      "category": "killer"
+    },
+    {
+      "id": "el-espiritu",
+      "name": "El Espíritu",
+      "nameEs": "El Espíritu",
+      "category": "killer"
+    },
+    {
+      "id": "la-legion",
+      "name": "La Legión",
+      "nameEs": "La Legión",
+      "category": "killer"
+    },
+    {
+      "id": "la-plaga",
+      "name": "La Plaga",
+      "nameEs": "La Plaga",
+      "category": "killer"
+    },
+    {
+      "id": "ghost-face",
+      "name": "Ghost Face",
+      "nameEs": "Ghost Face",
+      "category": "killer"
+    },
+    {
+      "id": "el-demogorgon",
+      "name": "El Demogorgon",
+      "nameEs": "El Demogorgon",
+      "category": "killer"
+    },
+    {
+      "id": "el-oni",
+      "name": "El Oni",
+      "nameEs": "El Oni",
+      "category": "killer"
+    },
+    {
+      "id": "el-arponero-de-la-muerte",
+      "name": "El Arponero de la Muerte",
+      "nameEs": "El Arponero de la Muerte",
+      "category": "killer"
+    },
+    {
+      "id": "el-ejecutor",
+      "name": "El Ejecutor",
+      "nameEs": "El Ejecutor",
+      "category": "killer"
+    },
+    {
+      "id": "el-deterioro",
+      "name": "El Deterioro",
+      "nameEs": "El Deterioro",
+      "category": "killer"
+    },
+    {
+      "id": "los-gemelos",
+      "name": "Los Gemelos",
+      "nameEs": "Los Gemelos",
+      "category": "killer"
+    },
+    {
+      "id": "el-embaucador",
+      "name": "El Embaucador",
+      "nameEs": "El Embaucador",
+      "category": "killer"
+    },
+    {
+      "id": "la-nemesis",
+      "name": "La Némesis",
+      "nameEs": "La Némesis",
+      "category": "killer"
+    },
+    {
+      "id": "el-cenobita",
+      "name": "El Cenobita",
+      "nameEs": "El Cenobita",
+      "category": "killer"
+    },
+    {
+      "id": "la-artista",
+      "name": "La Artista",
+      "nameEs": "La Artista",
+      "category": "killer"
+    },
+    {
+      "id": "la-onryo",
+      "name": "La Onryō",
+      "nameEs": "La Onryō",
+      "category": "killer"
+    },
+    {
+      "id": "la-draga",
+      "name": "La Draga",
+      "nameEs": "La Draga",
+      "category": "killer"
+    },
+    {
+      "id": "la-mente-maestra",
+      "name": "La Mente Maestra",
+      "nameEs": "La Mente Maestra",
+      "category": "killer"
+    },
+    {
+      "id": "el-caballero",
+      "name": "El Caballero",
+      "nameEs": "El Caballero",
+      "category": "killer"
+    },
+    {
+      "id": "la-comerciante-de-calaveras",
+      "name": "La Comerciante de Calaveras",
+      "nameEs": "La Comerciante de Calaveras",
+      "category": "killer"
+    },
+    {
+      "id": "la-singularidad",
+      "name": "La Singularidad",
+      "nameEs": "La Singularidad",
+      "category": "killer"
+    },
+    {
+      "id": "el-xenomorfo",
+      "name": "El Xenomorfo",
+      "nameEs": "El Xenomorfo",
+      "category": "killer"
+    },
+    {
+      "id": "el-chico-bueno",
+      "name": "El Chico Bueno",
+      "nameEs": "El Chico Bueno",
+      "category": "killer"
+    },
+    {
+      "id": "lo-desconocido",
+      "name": "Lo Desconocido",
+      "nameEs": "Lo Desconocido",
+      "category": "killer"
+    },
+    {
+      "id": "el-liche",
+      "name": "El Liche",
+      "nameEs": "El Liche",
+      "category": "killer"
+    },
+    {
+      "id": "el-senor-oscuro",
+      "name": "El Señor Oscuro",
+      "nameEs": "El Señor Oscuro",
+      "category": "killer"
+    },
+    {
+      "id": "la-senora-de-los-sabuesos",
+      "name": "La Señora de los Sabuesos",
+      "nameEs": "La Señora de los Sabuesos",
+      "category": "killer"
+    },
+    {
+      "id": "el-ghoul",
+      "name": "El Ghoul",
+      "nameEs": "El Ghoul",
+      "category": "killer"
+    },
+    {
+      "id": "el-animatronico",
+      "name": "El Animatrónico",
+      "nameEs": "El Animatrónico",
+      "category": "killer"
+    },
+    {
+      "id": "la-krasue",
+      "name": "La Krasue",
+      "nameEs": "La Krasue",
+      "category": "killer"
+    },
+    {
+      "id": "el-primero",
+      "name": "El Primero",
+      "nameEs": "El Primero",
+      "category": "killer"
+    },
+    {
+      "id": "el-acuchillador",
+      "name": "El Acuchillador",
+      "nameEs": "El Acuchillador",
+      "category": "killer"
+    },
+    {
+      "id": "el-juicio",
+      "name": "El Juicio",
+      "nameEs": "El Juicio",
+      "category": "killer"
+    },
+    {
+      "id": "el-aterrador",
+      "name": "El Aterrador",
+      "nameEs": "El Aterrador",
+      "category": "killer"
+    }
+  ]
+}

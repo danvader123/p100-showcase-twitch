@@ -34,7 +34,7 @@ const DBDComposition = (() => {
         `style="--px:${x};--py:${y};--ps:${s}"></div>` +
         '<div class="layer inside light"></div>' +
         `<div class="layer frame-art"><img alt="" src="${esc(base + FRAME_SRC)}"></div>` +
-        '<div class="layer sheen"></div>' +
+        '<div class="layer inside sheen"></div>' +
         `<div class="layer emblem"><img alt="Prestigio 100" src="${esc(base + EMBLEM_SRC)}"></div>` +
         `<div class="layer nameplate"><span>${esc(label)}</span></div>` +
       '</div>';

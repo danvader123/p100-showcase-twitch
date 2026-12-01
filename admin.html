@@ -31,20 +31,31 @@
       <div class="stat"><span id="stat-carousel">0</span><small>En el carrusel</small></div>
     </section>
 
-    <section class="panel">
-      <h2>Personajes</h2>
-      <div class="toolbar">
-        <input id="search" type="search" placeholder="Buscar por nombre…" aria-label="Buscar por nombre">
-        <select id="filter-category" aria-label="Filtrar por categoría">
-          <option value="all">Todas</option>
-          <option value="survivor">Supervivientes</option>
-          <option value="killer">Asesinos</option>
-        </select>
+    <section class="panel list-panel">
+      <div class="panel-head">
+        <h2>Personajes</h2>
+        <span id="list-count" class="muted small"></span>
       </div>
+      <input id="search" type="search" placeholder="Buscar por nombre…" aria-label="Buscar por nombre">
+      <div class="segmented" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="seg is-active" data-cat="all">Todas</button>
+        <button type="button" class="seg" data-cat="survivor">Supervivientes</button>
+        <button type="button" class="seg" data-cat="killer">Asesinos</button>
+      </div>
+      <div class="list-tools">
+        <select id="filter-status" aria-label="Filtrar por estado">
+          <option value="all">Todos</option>
+          <option value="selected">Seleccionados</option>
+          <option value="unselected">Sin seleccionar</option>
+        </select>
+        <button id="btn-select-all" class="btn small" type="button">Seleccionar todo</button>
+        <button id="btn-select-none" class="btn small" type="button">Quitar selección</button>
+      </div>
+      <p class="muted small hint">Los botones afectan a los personajes visibles con el filtro actual.</p>
       <ul id="character-list" class="character-list"></ul>
     </section>
 
-    <section class="panel">
+    <section class="panel editor-panel">
       <h2>Editor individual</h2>
       <p id="editor-empty" class="muted">Selecciona un personaje de la lista.</p>
       <div id="editor" hidden>

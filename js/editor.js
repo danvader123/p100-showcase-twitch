@@ -80,20 +80,46 @@
     afterChange();
   }
 
-  function renderList() {
+  let filterCat = 'all';
+
+  // Personajes que pasan los filtros actuales, en orden del carrusel
+  function visibleChars() {
     const q = $('search').value.trim().toLowerCase();
-    const cat = $('filter-category').value;
+    const status = $('filter-status').value;
+    return sortedCatalog().filter(c => {
+      if (filterCat !== 'all' && c.category !== filterCat) return false;
+      if (q && !DBDConfiguration.displayName(c).toLowerCase().includes(q) && !c.name.toLowerCase().includes(q)) return false;
+      const sel = entry(c.id).selected;
+      if (status === 'selected' && !sel) return false;
+      if (status === 'unselected' && sel) return false;
+      return true;
+    });
+  }
+
+  function setSelection(value) {
+    const list = visibleChars();
+    if (!list.length) return;
+    list.forEach(c => { entry(c.id).selected = value; });
+    afterChange();
+    log(`${value ? 'Seleccionados' : 'Quitados'} ${list.length} personajes.`, 'ok');
+  }
+
+  function renderList() {
     const ul = $('character-list');
     ul.textContent = '';
-    let shown = 0;
+    const list = visibleChars();
+    const selectedCount = catalog.characters.filter(c => entry(c.id).selected).length;
+    $('list-count').textContent = `${selectedCount}/${catalog.characters.length} seleccionados · ${list.length} visibles`;
 
-    sortedCatalog().forEach(c => {
-      if (cat !== 'all' && c.category !== cat) return;
-      if (q && !c.name.toLowerCase().includes(q)) return;
-      shown++;
+    list.forEach(c => {
       const e = entry(c.id);
       const li = document.createElement('li');
-      li.className = 'char-row' + (c.id === selectedId ? ' is-selected' : '');
+      li.className = 'char-row' + (c.id === selectedId ? ' is-selected' : '') + (e.selected ? '' : ' is-off');
+      li.title = 'Pulsa para editar';
+      li.addEventListener('click', ev => {
+        if (ev.target.closest('input, button')) return;
+        selectChar(c.id);
+      });
 
       const cb = document.createElement('input');
       cb.type = 'checkbox';
@@ -105,11 +131,13 @@
       name.type = 'button';
       name.className = 'name-btn';
       name.textContent = DBDConfiguration.displayName(c);
+      name.title = DBDConfiguration.displayName(c);
       name.addEventListener('click', () => selectChar(c.id));
 
       const badge = document.createElement('span');
       badge.className = `badge ${c.category}`;
-      badge.textContent = c.category === 'survivor' ? 'Superviviente' : 'Asesino';
+      badge.textContent = c.category === 'survivor' ? 'S' : 'A';
+      badge.title = c.category === 'survivor' ? 'Superviviente' : 'Asesino';
 
       li.append(
         cb, name, badge,
@@ -119,9 +147,9 @@
       ul.appendChild(li);
     });
 
-    if (shown === 0) {
+    if (!list.length) {
       const li = document.createElement('li');
-      li.className = 'muted';
+      li.className = 'muted empty';
       li.textContent = 'Sin resultados.';
       ul.appendChild(li);
     }
@@ -306,7 +334,14 @@
 
     // Eventos
     $('search').addEventListener('input', renderList);
-    $('filter-category').addEventListener('change', renderList);
+    $('filter-status').addEventListener('change', renderList);
+    document.querySelectorAll('.segmented .seg').forEach(b => b.addEventListener('click', () => {
+      filterCat = b.dataset.cat;
+      document.querySelectorAll('.segmented .seg').forEach(x => x.classList.toggle('is-active', x === b));
+      renderList();
+    }));
+    $('btn-select-all').addEventListener('click', () => setSelection(true));
+    $('btn-select-none').addEventListener('click', () => setSelection(false));
     $('scale').addEventListener('input', onSlider);
     $('posx').addEventListener('input', onSlider);
     $('posy').addEventListener('input', onSlider);

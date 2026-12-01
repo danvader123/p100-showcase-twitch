@@ -187,3 +187,55 @@ body.admin .emblem.is-missing::after {
   .editor-body { grid-template-columns: 1fr; }
   .dashboard { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- Selector de personajes ---------- */
+.small { font-size: 12px; }
+.panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.panel-head h2 { margin: 0; }
+
+.list-panel { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.list-panel #search { width: 100%; }
+
+.segmented { display: grid; grid-template-columns: repeat(3, 1fr); background: #0f0a16; border: 1px solid var(--line); border-radius: 8px; padding: 3px; gap: 3px; }
+.seg { background: none; border: 0; border-radius: 6px; padding: 6px 4px; cursor: pointer; font-size: 13px; color: var(--muted); }
+.seg:hover { color: var(--paper); }
+.seg.is-active { background: linear-gradient(135deg, var(--red), var(--violet)); color: #fff; }
+
+.list-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.list-tools select { grid-column: 1 / -1; padding: 6px 8px; }
+.btn.small { padding: 6px 10px; font-size: 13px; }
+.hint { margin: 0; }
+
+.character-list { max-height: 62vh; border: 1px solid var(--line); border-radius: 8px; }
+.char-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.char-row:hover { background: rgba(255, 255, 255, 0.03); }
+.char-row.is-selected { background: rgba(255, 43, 214, 0.12); box-shadow: inset 3px 0 0 var(--magenta); }
+.char-row.is-off .name-btn { color: var(--muted); }
+.char-row input[type="checkbox"] { accent-color: var(--magenta); width: 16px; height: 16px; margin: 0; }
+.name-btn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+.badge { min-width: 22px; text-align: center; font-weight: 700; }
+.char-row .icon-btn { padding: 1px 6px; font-size: 11px; line-height: 1.4; }
+.character-list .empty { padding: 12px; }
+
+/* ---------- Editor individual más ancho ---------- */
+.editor-panel { min-width: 0; }
+.editor-body { grid-template-columns: 240px minmax(0, 1fr); }
+.editor-panel .controls { min-width: 0; }
+.editor-panel .controls .row .btn { flex: 1 1 130px; white-space: nowrap; }
+.editor-panel #btn-save-char { white-space: normal; }
+
+@media (min-width: 1400px) {
+  .admin-grid {
+    grid-template-columns: minmax(300px, 340px) minmax(540px, 1.6fr) minmax(260px, 1fr) minmax(350px, 370px);
+  }
+}
+@media (min-width: 900px) and (max-width: 1399px) {
+  .admin-grid { grid-template-columns: minmax(300px, 1fr) minmax(540px, 1.6fr); }
+}

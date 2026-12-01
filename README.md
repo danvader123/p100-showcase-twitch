@@ -35,3 +35,7 @@ Carrusel de personajes de Dead by Daylight con Prestigio 100, pensado como Twitc
 - Las posiciones se expresan en porcentaje del alto de la tarjeta, no en píxeles.
 - El viewer usa el `css/` compartido en lugar de `viewer.css` separado; el empaquetado copia los recursos compartidos.
 - `js/characters.js` del plan original no existe: su lógica está en `js/configuration.js`.
+
+## Caché del navegador
+
+Las URL de los CSS y JS llevan un parámetro de versión (`?v=...`) en `admin.html`, `index.html` y las vistas de `extension/`. Al publicar cambios en CSS o JS, sube ese número en los cuatro HTML para que los navegadores descarguen la versión nueva y no mezclen archivos antiguos con nuevos.

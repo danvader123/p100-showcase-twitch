@@ -385,5 +385,8 @@
     if (first) selectChar(first.id);
   }
 
-  init();
+  init().catch(err => {
+    console.error('[DBD] Error al iniciar el administrador:', err);
+    log(`Error al iniciar: ${err.message}. Recarga la página con Ctrl+F5.`, 'error');
+  });
 })();

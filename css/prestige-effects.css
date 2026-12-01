@@ -1,5 +1,7 @@
-/* Composición de prestigio: marco animado, retrato, luz, brillo, nombre y emblema.
-   Todo se posiciona en relación con el contenedor (318 × 496 de referencia).
+/* Composición de prestigio.
+   La tarjeta ocupa todo el panel; dentro, .composition mantiene las proporciones del marco
+   (1024 × 1169) y se centra. Fondo, retrato y luz se recortan al interior del marco con
+   frame-mask.png; fuera del marco el panel queda transparente.
    Las animaciones se desactivan con prefers-reduced-motion o body.low-power. */
 
 .p100-card {
@@ -8,6 +10,16 @@
   height: 100%;
   overflow: hidden;
   isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.composition {
+  position: relative;
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1024 / 1169;
 }
 
 .layer {
@@ -16,38 +28,22 @@
   pointer-events: none;
 }
 
-/* Fondo: imagen a pantalla completa detrás del retrato */
+/* Recorte al interior del marco */
+.inside {
+  -webkit-mask: url('../assets/prestige/entity-elements/frame-mask.png') center / 100% 100% no-repeat;
+  mask: url('../assets/prestige/entity-elements/frame-mask.png') center / 100% 100% no-repeat;
+}
+
+/* 1. Fondo */
 .background { z-index: 0; }
 .background img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
-/* Marco de brazos: va por encima del retrato. Respira con un brillo magenta. */
-.frame-art { z-index: 3; }
-.frame-art img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: 50% 100%;
-  transform-origin: 50% 100%;
-  animation: frame-glow 5s ease-in-out infinite alternate;
-}
-
-@keyframes frame-glow {
-  from {
-    filter: drop-shadow(0 0 4px rgba(255, 43, 214, 0.35)) hue-rotate(-6deg);
-    transform: scale(1);
-  }
-  to {
-    filter: drop-shadow(0 0 12px rgba(255, 43, 214, 0.75)) hue-rotate(6deg);
-    transform: scale(1.012);
-  }
-}
-
-/* Retrato: ocupa todo el contenedor con object-fit: cover (sin deformar).
+/* 2. Retrato: llena el interior con object-fit: cover (sin deformar).
    Los ajustes por personaje (--px, --py, --ps) se aplican sobre esa base. */
 .portrait { z-index: 1; }
 .portrait img {
@@ -59,19 +55,17 @@
   object-position: 50% 100%;
   transform-origin: 50% 100%;
   transform: translate(calc(var(--px, 0) * 1%), calc(var(--py, 0) * 1%)) scale(var(--ps, 1));
-  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
   user-select: none;
   -webkit-user-drag: none;
 }
 
-/* Iluminación magenta y violeta */
+/* 3. Luz de ambiente magenta y violeta */
 .light {
   z-index: 2;
   mix-blend-mode: screen;
   background:
-    radial-gradient(60% 35% at 50% 92%, rgba(255, 43, 214, 0.38), transparent 70%),
-    radial-gradient(55% 30% at 50% 6%, rgba(47, 107, 255, 0.28), transparent 70%),
-    radial-gradient(40% 50% at 50% 50%, rgba(138, 43, 226, 0.12), transparent 75%);
+    radial-gradient(60% 35% at 50% 92%, rgba(255, 43, 214, 0.30), transparent 70%),
+    radial-gradient(55% 30% at 50% 6%, rgba(47, 107, 255, 0.20), transparent 70%);
   animation: breathe 6s ease-in-out infinite alternate;
 }
 
@@ -80,11 +74,26 @@
   to   { opacity: 1; }
 }
 
-/* Reflejo metálico que cruza la tarjeta */
+/* 4. Marco: encima del retrato, con un brillo magenta que respira */
+.frame-art { z-index: 3; }
+.frame-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: frame-glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes frame-glow {
+  from { filter: drop-shadow(0 0 3px rgba(255, 43, 214, 0.35)) hue-rotate(-6deg); }
+  to   { filter: drop-shadow(0 0 9px rgba(255, 43, 214, 0.75)) hue-rotate(6deg); }
+}
+
+/* 5. Reflejo metálico que cruza la composición */
 .sheen {
   z-index: 4;
   mix-blend-mode: overlay;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.18) 50%, transparent 65%);
   background-size: 250% 100%;
   animation: sheen 8s linear infinite;
 }
@@ -94,36 +103,15 @@
   to   { background-position: -150% 0; }
 }
 
-/* Nombre en español, en la parte superior (margen interior de 10 px) */
-.nameplate {
-  z-index: 7;
-  top: 10px;
-  bottom: auto;
-  display: flex;
-  justify-content: center;
-  padding: 0 6%;
-  text-align: center;
-}
-.nameplate span {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(14px, 4.6vw, 22px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #fbeaff;
-  text-shadow: 0 0 8px rgba(255, 43, 214, 0.9), 0 2px 4px rgba(0, 0, 0, 0.8);
-  text-transform: uppercase;
-}
-
-/* Emblema Prestigio 100: inferior central, margen interior de 10 px */
+/* 6. Insignia: centrada abajo, solapando la base del marco.
+   translateX(-51.8%) compensa el margen transparente asimétrico del PNG. */
 .emblem {
   z-index: 6;
   top: auto;
   right: auto;
-  /* Tamaño y posición calculados para tapar el hueco circular del marco
-     (centro a 420 px de 496, diámetro 163 px) con la parte visible del PNG. */
-  bottom: -2.6%;
+  bottom: -9%;
   left: 50%;
-  width: 74%;
+  width: 46%;
   transform: translateX(-51.8%);
 }
 .emblem img {
@@ -131,6 +119,26 @@
   width: 100%;
   height: auto;
   filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.65));
+}
+
+/* 7. Nombre, arriba */
+.nameplate {
+  z-index: 7;
+  top: 1.5%;
+  bottom: auto;
+  display: flex;
+  justify-content: center;
+  padding: 0 8%;
+  text-align: center;
+}
+.nameplate span {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 6vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fbeaff;
+  text-shadow: 0 0 8px rgba(255, 43, 214, 0.9), 0 2px 4px rgba(0, 0, 0, 0.9);
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {

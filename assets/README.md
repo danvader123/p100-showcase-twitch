@@ -7,7 +7,8 @@ Coloca aquí los recursos. Los nombres de archivo deben coincidir con el `id` de
 | `characters/survivors/<id>.png` | Retrato de superviviente, PNG con fondo transparente | **Pendiente** |
 | `characters/killers/<id>.png` | Retrato de asesino, PNG con fondo transparente | **Pendiente** |
 | `prestige/prestige-100/p100-emblem.png` | Emblema oficial de Prestigio 100 | **Pendiente** |
-| `prestige/entity-elements/frame-arms.png` | Marco de brazos orgánicos. Arte del responsable del proyecto. Se le quitó el fondo blanco y se borró el disco central del medallón, que queda libre para el emblema | **Incluido** |
+| `prestige/entity-elements/frame.png` | Marco completo (arte del responsable del proyecto), fondo blanco eliminado | **Incluido** |
+| `prestige/entity-elements/frame-mask.png` | Máscara del interior del marco: recorta fondo y retrato para que no se salgan | **Generado** |
 | `backgrounds/background.webp` | Fondo de la vitrina (aportado por el responsable del proyecto), optimizado a 661 × 992 | **Incluido** |
 | `interface/` | Reservado | Vacío |
 

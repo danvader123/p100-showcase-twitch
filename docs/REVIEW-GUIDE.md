@@ -1,0 +1,54 @@
+# Guía para la revisión de Twitch
+
+Texto para pegar en la consola de Twitch (campos de guía para revisores y registro de cambios).
+Está en inglés porque es el idioma del equipo de revisión.
+
+---
+
+## Reviewer guide
+
+**What it is**
+P100 Showcase is a Panel extension that displays an animated, auto-rotating showcase of the broadcaster's Dead by Daylight characters that have reached Prestige 100. Each slide shows one character portrait inside a decorative animated frame, with the character name at the top and a Prestige 100 badge at the bottom.
+
+This is a non-commercial fan project. It is not affiliated with or endorsed by Behaviour Interactive.
+
+**Viewer panel (viewer.html)**
+- Shows one character per slide and rotates automatically (default: 4 seconds per slide, fade transition, infinite loop).
+- No viewer interaction is required; there are no buttons, links, or forms.
+- Respects `prefers-reduced-motion` (animations and transitions are disabled).
+- Pauses rotation while the page is hidden, to save resources.
+
+**Broadcaster configuration (config.html)**
+The broadcaster can set:
+- Seconds per slide (2–60).
+- Transition type: fade, slide, or zoom.
+- Transition duration (0–3000 ms).
+- Order mode: combined (alternates survivors and killers) or separated (survivors first, then killers).
+- Categories shown: survivors, killers, or both.
+- Automatic rotation on/off.
+
+Settings are saved with the Twitch Configuration Service (broadcaster segment, version "1"). The viewer panel reloads automatically when the configuration changes. No configuration is required for the panel to work; it uses sensible defaults.
+
+**How to test**
+1. Install the extension and activate it in a Panel slot.
+2. Open the channel's About section: the panel shows the first character and rotates every 4 seconds.
+3. Open the extension's configuration, set the transition to "Slide" and the duration to 2 seconds, then click "Guardar" (Save).
+4. Reload the channel: the panel now rotates every 2 seconds with a slide transition.
+5. In the configuration, uncheck one category (e.g. "Asesinos") and save: only the other category is shown.
+
+**Technical notes**
+- All assets (HTML, CSS, JS, JSON data and images) are bundled in the uploaded zip. No external hosts are used except the official Twitch Extension Helper.
+- No Extension Backend Service (EBS). No network requests other than loading the bundled JSON files and the Twitch Extension Helper.
+- No identity link, no Bits, no chat, no ads, no analytics, no cookies. No viewer data is collected or stored.
+- Capabilities: Extension Configuration Service; broadcaster writable channel segment version "1"; no required configurations.
+- The interface text is in Spanish (the broadcaster's language).
+
+---
+
+## Changelog
+
+**Initial version**
+- First release of the P100 Showcase panel.
+- Auto-rotating character showcase with fade, slide and zoom transitions.
+- Broadcaster configuration for slide duration, transition, order mode and categories.
+- Reduced-motion support and pause while hidden.

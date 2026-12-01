@@ -2,9 +2,9 @@
   "version": 1,
   "carousel": {
     "durationSec": 4,
-    "transition": "fade",
+    "transition": "slide",
     "transitionMs": 500,
-    "mode": "combined",
+    "mode": "separated",
     "categories": [
       "survivor",
       "killer"
@@ -13,280 +13,280 @@
   },
   "characters": {
     "dwight-fairfield": {
-      "selected": true,
+      "selected": false,
       "order": 1,
-      "scale": 1,
+      "scale": 0.96,
       "positionX": 0,
       "positionY": 0
     },
     "meg-thomas": {
-      "selected": true,
+      "selected": false,
       "order": 2,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "claudette-morel": {
-      "selected": true,
+      "selected": false,
       "order": 3,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "jake-park": {
-      "selected": true,
+      "selected": false,
       "order": 4,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "nea-karlsson": {
-      "selected": true,
+      "selected": false,
       "order": 5,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "laurie-strode": {
-      "selected": true,
+      "selected": false,
       "order": 6,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "ace-visconti": {
-      "selected": true,
+      "selected": false,
       "order": 7,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "bill-overbeck": {
-      "selected": true,
+      "selected": false,
       "order": 8,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "feng-min": {
-      "selected": true,
+      "selected": false,
       "order": 9,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "david-king": {
-      "selected": true,
+      "selected": false,
       "order": 10,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "quentin-smith": {
-      "selected": true,
+      "selected": false,
       "order": 11,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "david-tapp": {
-      "selected": true,
+      "selected": false,
       "order": 12,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "kate-denson": {
-      "selected": true,
+      "selected": false,
       "order": 13,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "adam-francis": {
-      "selected": true,
+      "selected": false,
       "order": 14,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "jeff-johansen": {
-      "selected": true,
+      "selected": false,
       "order": 15,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "jane-romero": {
-      "selected": true,
+      "selected": false,
       "order": 16,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "ash-williams": {
-      "selected": true,
+      "selected": false,
       "order": 17,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "nancy-wheeler": {
-      "selected": true,
+      "selected": false,
       "order": 18,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "steve-harrington": {
-      "selected": true,
+      "selected": false,
       "order": 19,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "yui-kimura": {
-      "selected": true,
+      "selected": false,
       "order": 20,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "zarina-kassir": {
-      "selected": true,
+      "selected": false,
       "order": 21,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "cheryl-mason": {
-      "selected": true,
+      "selected": false,
       "order": 22,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "felix-richter": {
-      "selected": true,
+      "selected": false,
       "order": 23,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "elodie-rakoto": {
-      "selected": true,
+      "selected": false,
       "order": 24,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "yun-jin-lee": {
-      "selected": true,
+      "selected": false,
       "order": 25,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "jill-valentine": {
-      "selected": true,
+      "selected": false,
       "order": 26,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "leon-s-kennedy": {
-      "selected": true,
+      "selected": false,
       "order": 27,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "mikaela-reid": {
-      "selected": true,
+      "selected": false,
       "order": 28,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "jonah-vasquez": {
-      "selected": true,
+      "selected": false,
       "order": 29,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "yoichi-asakawa": {
-      "selected": true,
+      "selected": false,
       "order": 30,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "haddie-kaur": {
-      "selected": true,
+      "selected": false,
       "order": 31,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "ada-wong": {
-      "selected": true,
+      "selected": false,
       "order": 32,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "rebecca-chambers": {
-      "selected": true,
+      "selected": false,
       "order": 33,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "vittorio-toscano": {
-      "selected": true,
+      "selected": false,
       "order": 34,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "thalita-lyra": {
-      "selected": true,
+      "selected": false,
       "order": 35,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "renato-lyra": {
-      "selected": true,
+      "selected": false,
       "order": 36,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "gabriel-soma": {
-      "selected": true,
+      "selected": false,
       "order": 37,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "nicolas-cage": {
-      "selected": true,
+      "selected": false,
       "order": 38,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "ellen-ripley": {
-      "selected": true,
+      "selected": false,
       "order": 39,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "alan-wake": {
-      "selected": true,
+      "selected": false,
       "order": 40,
       "scale": 1,
       "positionX": 0,
@@ -296,116 +296,116 @@
       "selected": true,
       "order": 41,
       "scale": 1,
-      "positionX": 0,
-      "positionY": 0
+      "positionX": -8.5,
+      "positionY": -2.5
     },
     "aestri-yazar": {
-      "selected": true,
+      "selected": false,
       "order": 42,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "lara-croft": {
-      "selected": true,
+      "selected": false,
       "order": 43,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "trevor-belmont": {
-      "selected": true,
+      "selected": false,
       "order": 44,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "taurie-cain": {
-      "selected": true,
+      "selected": false,
       "order": 45,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "orela-rose": {
-      "selected": true,
+      "selected": false,
       "order": 46,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "rick-grimes": {
-      "selected": true,
+      "selected": false,
       "order": 47,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "michonne-grimes": {
-      "selected": true,
+      "selected": false,
       "order": 48,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "vee-boonyasak": {
-      "selected": true,
+      "selected": false,
       "order": 49,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "dustin-henderson": {
-      "selected": true,
+      "selected": false,
       "order": 50,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "once": {
-      "selected": true,
+      "selected": false,
       "order": 51,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "kwon-tae-young": {
-      "selected": true,
+      "selected": false,
       "order": 52,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "shane-wiigwaas": {
-      "selected": true,
+      "selected": false,
       "order": 53,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "aurora-stardotter": {
-      "selected": true,
+      "selected": false,
       "order": 54,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "sienna-shaw": {
-      "selected": true,
+      "selected": false,
       "order": 55,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-trampero": {
-      "selected": true,
+      "selected": false,
       "order": 56,
-      "scale": 1,
+      "scale": 1.1,
       "positionX": 0,
       "positionY": 0
     },
     "el-espectro": {
-      "selected": true,
+      "selected": false,
       "order": 57,
       "scale": 1,
       "positionX": 0,
@@ -414,103 +414,103 @@
     "el-pueblerino": {
       "selected": true,
       "order": 58,
-      "scale": 1,
+      "scale": 0.92,
       "positionX": 0,
-      "positionY": 0
+      "positionY": -8
     },
     "la-enfermera": {
-      "selected": true,
+      "selected": false,
       "order": 59,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-forma": {
-      "selected": true,
+      "selected": false,
       "order": 60,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-bruja": {
-      "selected": true,
+      "selected": false,
       "order": 61,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-doctor": {
-      "selected": true,
+      "selected": false,
       "order": 62,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-cazadora": {
-      "selected": true,
+      "selected": false,
       "order": 63,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-canibal": {
-      "selected": true,
+      "selected": false,
       "order": 64,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-pesadilla": {
-      "selected": true,
+      "selected": false,
       "order": 65,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-cerda": {
-      "selected": true,
+      "selected": false,
       "order": 66,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-payaso": {
-      "selected": true,
+      "selected": false,
       "order": 67,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-espiritu": {
-      "selected": true,
+      "selected": false,
       "order": 68,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-legion": {
-      "selected": true,
+      "selected": false,
       "order": 69,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-plaga": {
-      "selected": true,
+      "selected": false,
       "order": 70,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "ghost-face": {
-      "selected": true,
+      "selected": false,
       "order": 71,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-demogorgon": {
-      "selected": true,
+      "selected": false,
       "order": 72,
       "scale": 1,
       "positionX": 0,
@@ -524,14 +524,14 @@
       "positionY": 0
     },
     "el-arponero-de-la-muerte": {
-      "selected": true,
+      "selected": false,
       "order": 74,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-ejecutor": {
-      "selected": true,
+      "selected": false,
       "order": 75,
       "scale": 1,
       "positionX": 0,
@@ -542,171 +542,171 @@
       "order": 76,
       "scale": 1,
       "positionX": 0,
-      "positionY": 0
+      "positionY": 3.5
     },
     "los-gemelos": {
-      "selected": true,
+      "selected": false,
       "order": 77,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-embaucador": {
-      "selected": true,
+      "selected": false,
       "order": 78,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-nemesis": {
-      "selected": true,
+      "selected": false,
       "order": 79,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-cenobita": {
-      "selected": true,
+      "selected": false,
       "order": 80,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-artista": {
-      "selected": true,
+      "selected": false,
       "order": 81,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-onryo": {
-      "selected": true,
+      "selected": false,
       "order": 82,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-draga": {
-      "selected": true,
+      "selected": false,
       "order": 83,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-mente-maestra": {
-      "selected": true,
+      "selected": false,
       "order": 84,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-caballero": {
-      "selected": true,
+      "selected": false,
       "order": 85,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-comerciante-de-calaveras": {
-      "selected": true,
+      "selected": false,
       "order": 86,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-singularidad": {
-      "selected": true,
+      "selected": false,
       "order": 87,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-xenomorfo": {
-      "selected": true,
+      "selected": false,
       "order": 88,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-chico-bueno": {
-      "selected": true,
+      "selected": false,
       "order": 89,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "lo-desconocido": {
-      "selected": true,
+      "selected": false,
       "order": 90,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-liche": {
-      "selected": true,
+      "selected": false,
       "order": 91,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-senor-oscuro": {
-      "selected": true,
+      "selected": false,
       "order": 92,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-senora-de-los-sabuesos": {
-      "selected": true,
+      "selected": false,
       "order": 93,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-ghoul": {
-      "selected": true,
+      "selected": false,
       "order": 94,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-animatronico": {
-      "selected": true,
+      "selected": false,
       "order": 95,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "la-krasue": {
-      "selected": true,
+      "selected": false,
       "order": 96,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-primero": {
-      "selected": true,
+      "selected": false,
       "order": 97,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-acuchillador": {
-      "selected": true,
+      "selected": false,
       "order": 98,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-juicio": {
-      "selected": true,
+      "selected": false,
       "order": 99,
       "scale": 1,
       "positionX": 0,
       "positionY": 0
     },
     "el-aterrador": {
-      "selected": true,
+      "selected": false,
       "order": 100,
       "scale": 1,
       "positionX": 0,

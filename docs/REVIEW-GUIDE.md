@@ -20,6 +20,7 @@ This is a non-commercial fan project. It is not affiliated with or endorsed by B
 
 **Broadcaster configuration (config.html)**
 The broadcaster can set:
+- Which characters are shown and in what order (search, category filter, select all / clear, up/down arrows).
 - Seconds per slide (2–60).
 - Transition type: fade, slide, or zoom.
 - Transition duration (0–3000 ms).
@@ -27,7 +28,7 @@ The broadcaster can set:
 - Categories shown: survivors, killers, or both.
 - Automatic rotation on/off.
 
-Settings are saved with the Twitch Configuration Service (broadcaster segment, version "1"). The viewer panel reloads automatically when the configuration changes. No configuration is required for the panel to work; it uses sensible defaults.
+Settings are saved per channel with the Twitch Configuration Service (broadcaster segment, version "1", under 5 KB). The viewer panel updates automatically when the configuration changes, without reloading. No configuration is required for the panel to work; it uses the default selection bundled in the package.
 
 **How to test**
 1. Install the extension and activate it in a Panel slot.
@@ -35,6 +36,7 @@ Settings are saved with the Twitch Configuration Service (broadcaster segment, v
 3. Open the extension's configuration, set the transition to "Slide" and the duration to 2 seconds, then click "Guardar" (Save).
 4. Reload the channel: the panel now rotates every 2 seconds with a slide transition.
 5. In the configuration, uncheck one category (e.g. "Asesinos") and save: only the other category is shown.
+6. In the character list, click "Quitar selección", check two characters, move one up with the arrow, and save: the panel shows only those two, in that order.
 
 **Technical notes**
 - All assets (HTML, CSS, JS, JSON data and images) are bundled in the uploaded zip. No external hosts are used except the official Twitch Extension Helper.
@@ -51,4 +53,5 @@ Settings are saved with the Twitch Configuration Service (broadcaster segment, v
 - First release of the P100 Showcase panel.
 - Auto-rotating character showcase with fade, slide and zoom transitions.
 - Broadcaster configuration for slide duration, transition, order mode and categories.
+- Per-channel character selection and ordering from the configuration view.
 - Reduced-motion support and pause while hidden.

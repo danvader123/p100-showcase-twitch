@@ -52,7 +52,12 @@ El viewer **no** lee el `localStorage` del administrador. El panel se sirve desd
 5. Subir `dist/` como nueva versión de la extensión en la consola de desarrollador de Twitch.
 6. Probar en Hosted Test; después publicar según el proceso de revisión.
 
-La configuración del broadcaster (duración, transición, modo, categorías) sí viaja por Twitch mediante la Configuration View, y el viewer la aplica encima de `collection.json`.
+La configuración de cada canal viaja por Twitch mediante la Configuration View y el viewer la aplica encima de `collection.json`:
+
+- Ajustes del carrusel: duración, transición, modo, categorías y rotación automática.
+- **Personajes que se muestran y su orden.** Cada streamer elige los suyos desde la configuración de la extensión, sin subir versiones nuevas. El paquete incluye los retratos de todo el catálogo.
+
+`collection.json` sigue aportando la selección por defecto (para canales que aún no han guardado configuración) y el zoom y la posición de cada retrato, que son comunes a todos los canales. Añadir personajes nuevos al catálogo sí requiere una versión nueva de la extensión.
 
 ## Pasos pendientes para cerrar la fase 7
 

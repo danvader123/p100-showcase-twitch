@@ -1,9 +1,13 @@
-/* Panel Viewer: lee el catálogo y la colección publicados, aplica la configuración del broadcaster
-   si Twitch la envía, y ejecuta el carrusel. */
+/* Panel Viewer: lee el catálogo y la colección del paquete, aplica la configuración del broadcaster
+   (ajustes del carrusel y, si existe, su lista de personajes) y ejecuta el carrusel.
+   Cada canal tiene su propia configuración en el Configuration Service de Twitch. */
 (function () {
   const BASE = '../../'; // el build (scripts/build-extension.mjs) lo convierte en '' (viewer.html en la raíz)
   const stage = document.getElementById('stage');
   const status = document.getElementById('status');
+  const ext = window.Twitch && window.Twitch.ext;
+  let catalog = null;
+  let collection = null;
   let carousel = null;
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -17,7 +21,7 @@
 
   function broadcasterConfig() {
     try {
-      const seg = window.Twitch && Twitch.ext && Twitch.ext.configuration && Twitch.ext.configuration.broadcaster;
+      const seg = ext && ext.configuration && ext.configuration.broadcaster;
       return seg && seg.content ? JSON.parse(seg.content) : {};
     } catch (err) {
       console.warn('[DBD] Configuración del broadcaster no válida:', err.message);
@@ -25,8 +29,64 @@
     }
   }
 
-  async function start() {
-    let catalog, collection;
+  // Combina la colección del paquete con la configuración del canal y (re)construye el carrusel
+  function render() {
+    if (!catalog || !collection) return;
+    const { characters: list, ...carouselOverride } = broadcasterConfig();
+
+    const characters = {};
+    for (const [id, entry] of Object.entries(collection.characters || {})) characters[id] = { ...entry };
+    if (Array.isArray(list)) {
+      // La lista del canal decide qué personajes se muestran y en qué orden
+      for (const c of catalog.characters) {
+        const i = list.indexOf(c.id);
+        characters[c.id] = { ...(characters[c.id] || {}), selected: i >= 0, order: i >= 0 ? i + 1 : 10000 };
+      }
+    }
+
+    const v = DBDConfiguration.validate(
+      { carousel: { ...collection.carousel, ...carouselOverride }, characters },
+      catalog
+    );
+    if (v.errors.length) console.warn('[DBD] Avisos de configuración:', v.errors);
+
+    const slides = DBDConfiguration.buildSlides(catalog, v.data);
+    const opts = {
+      durationSec: v.data.carousel.durationSec,
+      transition: v.data.carousel.transition,
+      transitionMs: v.data.carousel.transitionMs,
+      autoplay: v.data.carousel.autoplay,
+      base: BASE
+    };
+
+    if (!slides.length) {
+      if (carousel) carousel.configure([], opts);
+      showStatus('Sin personajes seleccionados.');
+      return;
+    }
+    status.hidden = true;
+
+    if (!carousel) {
+      carousel = new DBDCarousel(stage, slides, opts);
+      if (!document.hidden) carousel.play();
+    } else {
+      carousel.configure(slides, opts);
+    }
+  }
+
+  // Twitch avisa cuando la configuración está disponible (también al cargar) y cuando cambia.
+  // Se vuelve a dibujar el carrusel; no se recarga la página para evitar bucles.
+  try {
+    if (ext && ext.configuration && ext.configuration.onChanged) ext.configuration.onChanged(render);
+  } catch (err) { /* fuera de Twitch */ }
+
+  // Ahorro de recursos cuando el panel no está visible
+  document.addEventListener('visibilitychange', () => {
+    if (!carousel) return;
+    if (document.hidden) carousel.pause(); else carousel.play();
+  });
+
+  (async function start() {
     try {
       [catalog, collection] = await Promise.all([
         DBDStorage.fetchJSON(BASE + 'data/characters.json'),
@@ -37,42 +97,6 @@
       showStatus('No se pudo cargar la colección.');
       return;
     }
-
-    const raw = {
-      carousel: { ...collection.carousel, ...broadcasterConfig() },
-      characters: collection.characters
-    };
-    const v = DBDConfiguration.validate(raw, catalog);
-    if (v.errors.length) console.warn('[DBD] Avisos de configuración:', v.errors);
-
-    const slides = DBDConfiguration.buildSlides(catalog, v.data);
-    if (!slides.length) {
-      showStatus('Sin personajes seleccionados.');
-      return;
-    }
-
-    carousel = new DBDCarousel(stage, slides, {
-      durationSec: v.data.carousel.durationSec,
-      transition: v.data.carousel.transition,
-      transitionMs: v.data.carousel.transitionMs,
-      autoplay: v.data.carousel.autoplay,
-      base: BASE
-    });
-    carousel.play();
-
-    // Ahorro de recursos cuando el panel no está visible
-    document.addEventListener('visibilitychange', () => {
-      if (!carousel) return;
-      if (document.hidden) carousel.pause(); else carousel.play();
-    });
-
-    // Si el broadcaster cambia la configuración, recargamos para aplicarla
-    try {
-      if (window.Twitch && Twitch.ext && Twitch.ext.configuration && Twitch.ext.configuration.onChanged) {
-        Twitch.ext.configuration.onChanged(() => window.location.reload());
-      }
-    } catch (err) { /* fuera de Twitch */ }
-  }
-
-  start();
+    render();
+  })();
 })();

@@ -3,41 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DBD Prestige Showcase · Configuración</title>
-  <link rel="stylesheet" href="../../css/global.css?v=20261201-3">
-  <link rel="stylesheet" href="../../css/admin.css?v=20261201-3">
-  <style>body.admin{padding:16px}</style>
+  <title>P100 Showcase · Configuración</title>
+  <link rel="stylesheet" href="../../css/global.css?v=20261202-1">
+  <link rel="stylesheet" href="../../css/admin.css?v=20261202-1">
+  <style>
+    body.admin { padding: 16px; padding-bottom: 16px; }
+    .cfg-grid { display: grid; grid-template-columns: minmax(240px, 300px) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .cfg-grid .character-list { max-height: 420px; }
+    .save-bar { position: sticky; bottom: 0; display: flex; gap: 12px; align-items: center; margin-top: 16px;
+      padding: 12px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+    .save-bar #msg { margin: 0; }
+    #msg[data-kind="ok"] { color: #9be7b0; }
+    #msg[data-kind="error"] { color: #ff8a9e; }
+    @media (max-width: 640px) { .cfg-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body class="admin">
-  <h1 style="font-size:18px">Configuración del panel</h1>
-  <form id="cfg-form" class="panel controls" style="max-width:420px">
-    <label>Segundos por diapositiva
-      <input type="number" id="dur" min="2" max="60" step="1" value="4"></label>
-    <label>Transición
-      <select id="transition">
-        <option value="fade">Fade</option>
-        <option value="slide">Slide</option>
-        <option value="zoom">Zoom</option>
-      </select></label>
-    <label>Duración de la transición (ms)
-      <input type="number" id="transition-ms" min="0" max="3000" step="50" value="500"></label>
-    <label>Modo
-      <select id="mode">
-        <option value="combined">Combinado</option>
-        <option value="separated">Separado</option>
-      </select></label>
-    <fieldset>
-      <legend>Categorías</legend>
-      <label class="inline"><input type="checkbox" id="cat-survivor" checked> Supervivientes</label>
-      <label class="inline"><input type="checkbox" id="cat-killer" checked> Asesinos</label>
-    </fieldset>
-    <label class="inline"><input type="checkbox" id="autoplay" checked> Carrusel automático</label>
-    <button type="submit" id="save" class="btn primary">Guardar</button>
-    <p id="msg" class="muted" role="status"></p>
+  <h1 style="font-size:18px;margin:0 0 12px">Configuración del panel</h1>
+  <form id="cfg-form">
+    <div class="cfg-grid">
+      <section class="panel controls">
+        <h2>Carrusel</h2>
+        <label>Segundos por diapositiva
+          <input type="number" id="dur" min="2" max="60" step="1" value="4"></label>
+        <label>Transición
+          <select id="transition">
+            <option value="fade">Fade</option>
+            <option value="slide">Slide</option>
+            <option value="zoom">Zoom</option>
+          </select></label>
+        <label>Duración de la transición (ms)
+          <input type="number" id="transition-ms" min="0" max="3000" step="50" value="500"></label>
+        <label>Modo
+          <select id="mode">
+            <option value="combined">Combinado (alterna supervivientes y asesinos)</option>
+            <option value="separated">Separado (supervivientes y luego asesinos)</option>
+          </select></label>
+        <fieldset>
+          <legend>Categorías</legend>
+          <label class="inline"><input type="checkbox" id="cat-survivor" checked> Supervivientes</label>
+          <label class="inline"><input type="checkbox" id="cat-killer" checked> Asesinos</label>
+        </fieldset>
+        <label class="inline"><input type="checkbox" id="autoplay" checked> Carrusel automático</label>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="panel-head">
+          <h2>Personajes</h2>
+          <span id="list-count" class="muted small"></span>
+        </div>
+        <input id="search" type="search" placeholder="Buscar por nombre…" aria-label="Buscar por nombre" autocomplete="off">
+        <div class="segmented" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="seg is-active" data-cat="all">Todas</button>
+          <button type="button" class="seg" data-cat="survivor">Supervivientes</button>
+          <button type="button" class="seg" data-cat="killer">Asesinos</button>
+        </div>
+        <div class="list-tools">
+          <select id="filter-status" aria-label="Filtrar por estado">
+            <option value="all">Todos</option>
+            <option value="selected">Seleccionados</option>
+            <option value="unselected">Sin seleccionar</option>
+          </select>
+          <button id="btn-select-all" class="btn small" type="button">Seleccionar todo</button>
+          <button id="btn-select-none" class="btn small" type="button">Quitar selección</button>
+        </div>
+        <p class="muted small hint">Marca los personajes que tienes en Prestigio 100. Las flechas cambian el orden del carrusel.</p>
+        <ul id="character-list" class="character-list"></ul>
+      </section>
+    </div>
+
+    <div class="save-bar">
+      <button type="submit" id="save" class="btn primary">Guardar</button>
+      <button type="button" id="reset" class="btn">Restablecer selección</button>
+      <p id="msg" class="muted small" role="status"></p>
+    </div>
   </form>
 
   <script src="https://extension-files.twitch.tv/helper/v1/twitch-ext.min.js"></script>
-  <script src="../../js/configuration.js?v=20261201-3"></script>
-  <script src="config.js?v=20261201-3"></script>
+  <script src="../../js/configuration.js?v=20261202-1"></script>
+  <script src="../../js/storage.js?v=20261202-1"></script>
+  <script src="config.js?v=20261202-1"></script>
 </body>
 </html>

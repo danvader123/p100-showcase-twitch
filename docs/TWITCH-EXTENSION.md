@@ -57,7 +57,9 @@ La configuración de cada canal viaja por Twitch mediante la Configuration View 
 - Ajustes del carrusel: duración, transición, modo, categorías y rotación automática.
 - **Personajes que se muestran y su orden.** Cada streamer elige los suyos desde la configuración de la extensión, sin subir versiones nuevas. El paquete incluye los retratos de todo el catálogo.
 
-`collection.json` sigue aportando la selección por defecto (para canales que aún no han guardado configuración) y el zoom y la posición de cada retrato, que son comunes a todos los canales. Añadir personajes nuevos al catálogo sí requiere una versión nueva de la extensión.
+- **Encuadre de cada retrato** (zoom y posición), con vista previa del panel. Solo se guardan los ajustes que difieren del paquete, en formato compacto (`["id", zoom, x, y]`), para no superar los 5 KB de Twitch.
+
+`collection.json` sigue aportando la selección por defecto y el encuadre por defecto de cada retrato, para canales que aún no han guardado configuración. Añadir personajes nuevos al catálogo sí requiere una versión nueva de la extensión.
 
 ## Pasos pendientes para cerrar la fase 7
 

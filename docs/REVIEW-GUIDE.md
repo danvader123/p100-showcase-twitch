@@ -21,6 +21,7 @@ This is a non-commercial fan project. It is not affiliated with or endorsed by B
 **Broadcaster configuration (config.html)**
 The broadcaster can set:
 - Which characters are shown and in what order (search, category filter, select all / clear, up/down arrows).
+- The framing of each portrait (zoom, horizontal and vertical position), with a live preview of the panel.
 - Seconds per slide (2–60).
 - Transition type: fade, slide, or zoom.
 - Transition duration (0–3000 ms).
@@ -37,6 +38,7 @@ Settings are saved per channel with the Twitch Configuration Service (broadcaste
 4. Reload the channel: the panel now rotates every 2 seconds with a slide transition.
 5. In the configuration, uncheck one category (e.g. "Asesinos") and save: only the other category is shown.
 6. In the character list, click "Quitar selección", check two characters, move one up with the arrow, and save: the panel shows only those two, in that order.
+7. Click a character name: its preview appears under "Ajuste del retrato". Move the "Zoom" slider and save: the panel shows that portrait with the new zoom.
 
 **Technical notes**
 - All assets (HTML, CSS, JS, JSON data and images) are bundled in the uploaded zip. No external hosts are used except the official Twitch Extension Helper.
@@ -54,4 +56,5 @@ Settings are saved per channel with the Twitch Configuration Service (broadcaste
 - Auto-rotating character showcase with fade, slide and zoom transitions.
 - Broadcaster configuration for slide duration, transition, order mode and categories.
 - Per-channel character selection and ordering from the configuration view.
+- Per-channel portrait framing (zoom and position) with live preview.
 - Reduced-motion support and pause while hidden.

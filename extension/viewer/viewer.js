@@ -37,10 +37,20 @@
     const characters = {};
     for (const [id, entry] of Object.entries(collection.characters || {})) characters[id] = { ...entry };
     if (Array.isArray(list)) {
-      // La lista del canal decide qué personajes se muestran y en qué orden
+      // La lista del canal decide qué personajes se muestran, en qué orden y, si los trae,
+      // con qué ajustes de retrato. Cada entrada es "id" o ["id", zoom, x, y].
+      const entries = new Map();
+      list.forEach((e, i) => {
+        if (typeof e === 'string') entries.set(e, { order: i + 1 });
+        else if (Array.isArray(e) && typeof e[0] === 'string') {
+          entries.set(e[0], { order: i + 1, scale: e[1], positionX: e[2], positionY: e[3] });
+        }
+      });
       for (const c of catalog.characters) {
-        const i = list.indexOf(c.id);
-        characters[c.id] = { ...(characters[c.id] || {}), selected: i >= 0, order: i >= 0 ? i + 1 : 10000 };
+        const found = entries.get(c.id);
+        characters[c.id] = found
+          ? { ...(characters[c.id] || {}), ...found, selected: true }
+          : { ...(characters[c.id] || {}), selected: false, order: 10000 };
       }
     }
 

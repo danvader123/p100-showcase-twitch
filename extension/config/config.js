@@ -1,6 +1,11 @@
-/* Configuration View: cada streamer ajusta el carrusel y elige qué personajes se muestran y en qué orden.
+/* Configuration View: cada streamer ajusta el carrusel, elige qué personajes se muestran, su orden
+   y el encuadre (zoom y posición) de cada retrato, con vista previa.
    Dentro de Twitch se guarda en el Configuration Service (segmento broadcaster, versión "1"), por canal.
-   Fuera de Twitch se guarda en localStorage solo para pruebas locales. */
+   Fuera de Twitch se guarda en localStorage solo para pruebas locales.
+
+   Formato guardado (compacto para no superar los 5 KB de Twitch):
+   { durationSec, transition, transitionMs, mode, categories, autoplay,
+     characters: [ "id", ["id", zoom, x, y], ... ] }   // en orden; array solo si difiere del paquete */
 (function () {
   const BASE = '../../'; // el build lo convierte en '' (config.html en la raíz del paquete)
   const $ = id => document.getElementById(id);
@@ -13,6 +18,8 @@
   let defaults = null;      // data/collection.json del paquete
   let order = [];           // ids de todos los personajes, en el orden del carrusel
   let selected = new Set(); // ids seleccionados
+  let adjust = {};          // id → { scale, positionX, positionY }
+  let editingId = null;     // personaje abierto en el editor del retrato
   let filterCat = 'all';
   let applied = false;      // si ya se cargó la configuración guardada del canal
 
@@ -20,6 +27,7 @@
     $('msg').textContent = text;
     $('msg').dataset.kind = kind || '';
   }
+  const markUnsaved = () => show('Hay cambios sin guardar.', '');
 
   // ---------- Ajustes del carrusel ----------
   function readCarousel() {
@@ -43,6 +51,20 @@
     $('autoplay').checked = c.autoplay;
   }
 
+  // ---------- Valores del paquete ----------
+  const packaged = id => DBDConfiguration.sanitizeAdjust((defaults.characters || {})[id] || {});
+  const sameAdjust = (a, b) => a.scale === b.scale && a.positionX === b.positionX && a.positionY === b.positionY;
+  const round = (n, d) => Math.round(n * 10 ** d) / 10 ** d;
+
+  function defaultSelection() {
+    const entries = catalog.characters.map((c, i) => ({ id: c.id, i, e: (defaults.characters || {})[c.id] || {} }));
+    entries.sort((a, b) => (Number(a.e.order) || a.i + 1) - (Number(b.e.order) || b.i + 1) || a.i - b.i);
+    return {
+      order: entries.map(x => x.id),
+      selected: new Set(entries.filter(x => x.e.selected !== false).map(x => x.id))
+    };
+  }
+
   // ---------- Configuración guardada ----------
   function readStored() {
     try {
@@ -55,26 +77,29 @@
     return null;
   }
 
-  // Selección y orden por defecto: los de data/collection.json del paquete
-  function defaultSelection() {
-    const entries = catalog.characters.map((c, i) => ({ id: c.id, i, e: (defaults.characters || {})[c.id] || {} }));
-    entries.sort((a, b) => (Number(a.e.order) || a.i + 1) - (Number(b.e.order) || b.i + 1) || a.i - b.i);
-    return {
-      order: entries.map(x => x.id),
-      selected: new Set(entries.filter(x => x.e.selected !== false).map(x => x.id))
-    };
+  // Entrada de la lista guardada: "id" o ["id", zoom, x, y]
+  function parseEntry(e) {
+    if (typeof e === 'string') return { id: e };
+    if (Array.isArray(e) && typeof e[0] === 'string') {
+      return { id: e[0], adj: DBDConfiguration.sanitizeAdjust({ scale: e[1], positionX: e[2], positionY: e[3] }) };
+    }
+    return null;
   }
 
   function applyStored() {
     if (!catalog || !defaults) return;
     const stored = readStored();
     const base = defaultSelection();
-    const carousel = DBDConfiguration.validateCarousel({ ...(defaults.carousel || {}), ...(stored || {}) }).data;
-    fillCarousel(carousel);
+    fillCarousel(DBDConfiguration.validateCarousel({ ...(defaults.carousel || {}), ...(stored || {}) }).data);
+
+    adjust = {};
+    for (const c of catalog.characters) adjust[c.id] = packaged(c.id);
 
     if (stored && Array.isArray(stored.characters)) {
       const known = new Set(base.order);
-      const chosen = stored.characters.filter(id => known.has(id));
+      const entries = stored.characters.map(parseEntry).filter(e => e && known.has(e.id));
+      const chosen = entries.map(e => e.id);
+      entries.forEach(e => { if (e.adj) adjust[e.id] = e.adj; });
       order = [...chosen, ...base.order.filter(id => !chosen.includes(id))];
       selected = new Set(chosen);
     } else {
@@ -82,7 +107,9 @@
       selected = base.selected;
     }
     applied = applied || !!stored;
+    if (!editingId || !order.includes(editingId)) editingId = order.find(id => selected.has(id)) || order[0];
     renderList();
+    renderEditor();
   }
 
   // ---------- Lista de personajes ----------
@@ -118,6 +145,7 @@
     const j = i + dir;
     if (j < 0 || j >= order.length) return;
     [order[i], order[j]] = [order[j], order[i]];
+    markUnsaved();
     renderList();
   }
 
@@ -130,7 +158,12 @@
     for (const id of ids) {
       const c = byId(id);
       const li = document.createElement('li');
-      li.className = 'char-row' + (selected.has(id) ? '' : ' is-off');
+      li.className = 'char-row' + (selected.has(id) ? '' : ' is-off') + (id === editingId ? ' is-editing' : '');
+      li.title = 'Pulsa para ajustar el retrato';
+      li.addEventListener('click', ev => {
+        if (ev.target.closest('input, button')) return;
+        openEditor(id);
+      });
 
       const cb = document.createElement('input');
       cb.type = 'checkbox';
@@ -138,14 +171,16 @@
       cb.setAttribute('aria-label', `Mostrar ${c.name}`);
       cb.addEventListener('change', () => {
         if (cb.checked) selected.add(id); else selected.delete(id);
+        markUnsaved();
         renderList();
       });
 
-      const name = document.createElement('span');
+      const name = document.createElement('button');
+      name.type = 'button';
       name.className = 'name-btn';
       name.textContent = DBDConfiguration.displayName(c);
       name.title = name.textContent;
-      name.addEventListener('click', () => cb.click());
+      name.addEventListener('click', () => openEditor(id));
 
       const badge = document.createElement('span');
       badge.className = `badge ${c.category}`;
@@ -170,19 +205,64 @@
     for (const id of visibleIds()) {
       if (value) selected.add(id); else selected.delete(id);
     }
+    markUnsaved();
     renderList();
   }
 
+  // ---------- Editor del retrato ----------
+  function openEditor(id) {
+    editingId = id;
+    renderList();
+    renderEditor();
+  }
+
+  function renderPreview() {
+    const c = byId(editingId);
+    const host = $('preview');
+    host.textContent = '';
+    host.appendChild(DBDComposition.build(DBDConfiguration.slideFor(c, { ...adjust[editingId], selected: true, order: 1 }), { base: BASE }));
+  }
+
+  function renderEditor() {
+    if (!editingId) return;
+    const c = byId(editingId);
+    const a = adjust[editingId];
+    const included = selected.has(editingId) ? '' : ' · no se muestra en el carrusel';
+    $('edit-name').textContent = `${DBDConfiguration.displayName(c)} · ${c.category === 'survivor' ? 'Superviviente' : 'Asesino'}${included}`;
+    $('scale').value = a.scale;
+    $('posx').value = a.positionX;
+    $('posy').value = a.positionY;
+    $('out-scale').textContent = `${a.scale.toFixed(2)}×`;
+    $('out-x').textContent = a.positionX;
+    $('out-y').textContent = a.positionY;
+    renderPreview();
+  }
+
+  function setAdjust(patch) {
+    adjust[editingId] = DBDConfiguration.sanitizeAdjust({ ...adjust[editingId], ...patch });
+    markUnsaved();
+    renderEditor();
+  }
+
   // ---------- Guardar ----------
+  function buildPayload(carousel) {
+    const characters = order.filter(id => selected.has(id)).map(id => {
+      const a = adjust[id];
+      if (sameAdjust(a, packaged(id))) return id;
+      return [id, round(a.scale, 2), round(a.positionX, 1), round(a.positionY, 1)];
+    });
+    return JSON.stringify({ ...carousel, characters });
+  }
+
   function save(e) {
     e.preventDefault();
     const v = DBDConfiguration.validateCarousel(readCarousel());
     if (!v.ok) { show(v.errors.join(' '), 'error'); return; }
     if (!selected.size) { show('Selecciona al menos un personaje.', 'error'); return; }
 
-    const payload = JSON.stringify({ ...v.data, characters: order.filter(id => selected.has(id)) });
+    const payload = buildPayload(v.data);
     if (new TextEncoder().encode(payload).length > MAX_BYTES) {
-      show('La configuración supera el tamaño máximo que permite Twitch.', 'error');
+      show('La configuración supera el tamaño máximo que permite Twitch. Restablece los ajustes de algunos retratos.', 'error');
       return;
     }
 
@@ -201,12 +281,15 @@
 
   // ---------- Inicio ----------
   $('cfg-form').addEventListener('submit', save);
+  $('cfg-form').addEventListener('change', ev => { if (ev.target.closest('.cfg-grid > section:first-child')) markUnsaved(); });
   $('reset').addEventListener('click', () => {
     const base = defaultSelection();
     order = base.order;
     selected = base.selected;
+    for (const c of catalog.characters) adjust[c.id] = packaged(c.id);
     renderList();
-    show('Selección restablecida. Pulsa Guardar para aplicarla.', '');
+    renderEditor();
+    show('Selección y ajustes restablecidos. Pulsa Guardar para aplicarlos.', '');
   });
   $('search').addEventListener('input', () => catalog && renderList());
   $('filter-status').addEventListener('change', () => catalog && renderList());
@@ -217,6 +300,17 @@
   }));
   $('btn-select-all').addEventListener('click', () => setVisible(true));
   $('btn-select-none').addEventListener('click', () => setVisible(false));
+
+  $('scale').addEventListener('input', () => setAdjust({ scale: Number($('scale').value) }));
+  $('posx').addEventListener('input', () => setAdjust({ positionX: Number($('posx').value) }));
+  $('posy').addEventListener('input', () => setAdjust({ positionY: Number($('posy').value) }));
+  $('zoom-in').addEventListener('click', () => setAdjust({ scale: adjust[editingId].scale + 0.05 }));
+  $('zoom-out').addEventListener('click', () => setAdjust({ scale: adjust[editingId].scale - 0.05 }));
+  $('reset-scale').addEventListener('click', () => setAdjust({ scale: packaged(editingId).scale }));
+  $('reset-pos').addEventListener('click', () => {
+    const p = packaged(editingId);
+    setAdjust({ positionX: p.positionX, positionY: p.positionY });
+  });
 
   // Twitch avisa cuando la configuración del canal está disponible (y si cambia)
   try {
